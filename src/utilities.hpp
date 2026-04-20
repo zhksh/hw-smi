@@ -1080,9 +1080,14 @@ inline string create_file_extension(const string& filename, const string& extens
 inline string read_file(const string& filename) {
 	std::ifstream file(filename, std::ios::in);
 	if(file.fail()) return "";
-	const string r((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
-	file.close();
-	return r;
+	try {
+		const string r((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+		file.close();
+		return r;
+	} catch(...) {
+		std::cout << "\nfailed read on: " << filename;
+		return "";
+	}
 }
 inline void write_file(const string& filename, const string& content="") {
 	create_folder(filename);
